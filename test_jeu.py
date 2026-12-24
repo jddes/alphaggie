@@ -37,6 +37,7 @@ class Tests(unittest.TestCase):
         f.withdraw()
         j = editeur.Editeur(f)
         self.addCleanup(j.fermer)
+        self.addCleanup(f.update_idletasks)
         cible = j.index
         for i in range(len(j.clips)):
             j.ouvrir(i)
@@ -70,6 +71,7 @@ class Tests(unittest.TestCase):
         canal.get_busy.return_value = False
         j = jeu.Jeu(f, *jeu.configuration())
         self.addCleanup(j.fermer)
+        self.addCleanup(f.update_idletasks)
 
         def attendre():
             fin = jeu.tk.BooleanVar()
@@ -100,13 +102,13 @@ class Tests(unittest.TestCase):
         attendre()
         j.touche(touche)
         self.assertTrue(j.libre)
-        self.assertEqual(canal.play.call_count, 5)
+        self.assertEqual(canal.play.call_count, 6)
 
         canal.get_busy.return_value = True
         j.pressees.clear()
         j.touche(SimpleNamespace(keycode=50, keysym="2", char="2"))
         j.touche(SimpleNamespace(keycode=51, keysym="3", char="3"))
-        self.assertEqual(canal.play.call_count, 6)
+        self.assertEqual(canal.play.call_count, 7)
         self.assertFalse(j.libre)
         self.assertEqual(j.etat, "encore")
         ancienne_attente = j.rappel
@@ -114,19 +116,89 @@ class Tests(unittest.TestCase):
         self.assertEqual(j.etat, "bravo")
         self.assertNotIn(ancienne_attente, f.tk.call("after", "info"))
         j.touche(SimpleNamespace(keycode=52, keysym="4", char="4"))
-        self.assertEqual(canal.play.call_count, 7)
+        self.assertEqual(canal.play.call_count, 8)
         canal.get_busy.return_value = False
         attendre()
-        self.assertEqual(canal.play.call_count, 8)
+        self.assertEqual(canal.play.call_count, 9)
         canal.get_busy.return_value = True
         j.pressees.clear()
         j.suivante()
         self.assertFalse(j.libre)
         j.touche(SimpleNamespace(keycode=53, keysym="5", char="5"))
-        self.assertEqual(canal.play.call_count, 9)
+        self.assertEqual(canal.play.call_count, 10)
         j.touche(SimpleNamespace(keycode=ord(j.cible), keysym=j.cible, char=j.cible))
         self.assertEqual(j.etat, "bravo")
-        self.assertEqual(canal.play.call_count, 10)
+        self.assertEqual(canal.play.call_count, 11)
+
+    @patch("jeu.mixer")
+    def test_modes(self, lecture):
+        canal = lecture.Channel.return_value
+        canal.get_busy.return_value = False
+        f = jeu.tk.Tk()
+        f.withdraw()
+        j = jeu.Jeu(f, ["A"], sons.charger(), False, objectif=2, duree=180, mode="alternance")
+        self.addCleanup(j.fermer)
+        self.addCleanup(f.update_idletasks)
+
+        def taper(lettre):
+            j.pressees.clear()
+            j.touche(SimpleNamespace(keycode=ord(lettre), keysym=lettre, char=lettre))
+
+        def pause(ms):
+            fin = jeu.tk.BooleanVar()
+            f.after(ms, lambda: fin.set(True))
+            f.wait_variable(fin)
+
+        pause(200)
+        taper("b")
+        self.assertEqual(j.trouvees, 0)
+        taper("a")
+        self.assertIn("1/2", j.c.itemcget("progression", "text"))
+        pause(480)
+        self.assertEqual(j.phase, "cherche")
+        taper("a")
+        pause(480)
+        self.assertEqual(j.phase, "libre")
+        self.assertIsNone(j.cible)
+        self.assertIn("▶ Jeu libre", j.c.itemcget("progression", "text"))
+        minuterie = j.minuteur
+        canal.get_busy.return_value = True
+        taper("z")
+        taper("k")
+        self.assertEqual(j.cible, "K")
+        self.assertEqual(j.minuteur, minuterie)
+        self.assertIsNone(j.etat)
+        canal.get_busy.return_value = False
+        pause(210)
+        self.assertEqual((j.phase, j.trouvees, j.cible), ("cherche", 0, "A"))
+
+        self.assertIsNone(j.actualisation)
+        self.assertIn("0/2", j.c.itemcget("progression", "text"))
+
+    def test_chrono(self):
+        j = jeu.Jeu.__new__(jeu.Jeu)
+        j.phase, j.objectif, j.duree, j.debut_libre = "libre", 10, 120000, 10
+        with patch("jeu.time.monotonic", return_value=75.4):
+            self.assertIn("1:05 / 2:00", j.progression())
+
+    @patch("jeu.mixer")
+    def test_libre(self, lecture):
+        canal = lecture.Channel.return_value
+        canal.get_busy.return_value = False
+        f = jeu.tk.Tk()
+        f.withdraw()
+        j = jeu.Jeu(f, ["A"], sons.charger(), False, mode="libre")
+        self.addCleanup(j.fermer)
+        self.addCleanup(f.update_idletasks)
+        f.after_cancel(j.rappel)
+        with patch.object(sons, "extrait", wraps=sons.extrait) as extrait:
+            j.changer("libre")
+            for lettre in jeu.ascii_uppercase:
+                j.touche(SimpleNamespace(keycode=ord(lettre), keysym=lettre, char=lettre.lower()))
+                extrait.assert_called_with(j.banque["lettres"][lettre])
+                self.assertEqual(j.cible, lettre)
+            self.assertEqual(extrait.call_count, 27)
+            self.assertIsNone(j.minuteur)
 
     @patch("clavier.user")
     def test_focus(self, user):

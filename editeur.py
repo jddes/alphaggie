@@ -19,7 +19,7 @@ class Editeur:
         self.data = sons.charger(self.index)
         self.clips = {}
         for groupe, titre in (("lettres", "Lettre"), ("positifs", "Encouragement"),
-                              ("negatifs", "Nouvel essai")):
+                              ("negatifs", "Nouvel essai"), ("annonces", "Mode")):
             for nom, clip in self.data[groupe].items():
                 self.clips[f"{titre}  {nom}"] = clip
         self.pool = ThreadPoolExecutor(max_workers=1)

@@ -17,6 +17,22 @@ Certains raccourcis système comme Ctrl + Alt + Suppr restent prioritaires.
 Une bonne réponse interrompt immédiatement la consigne ou un retour négatif. Les autres
 frappes pendant les consignes et les encouragements sont ignorées.
 
+## Modes de jeu
+
+| Lanceur | Commande | Règle |
+| --- | --- | --- |
+| Jouer.bat | `python jeu.py --mode cherche` | Cherche et trouve. Retrouve les lettres choisies dans config.json. |
+| Clavier-magique.bat | `python jeu.py --mode libre` | Le clavier magique. Chaque touche de A à Z affiche et prononce la lettre avec son exemple. |
+| Tour-a-tour.bat | `python jeu.py --mode alternance` | Tour à tour. Alterne les deux activités en commençant par Cherche et trouve. |
+
+Marin annonce chaque activité à son début, quelle que soit la voix des lettres.
+En jeu libre, une nouvelle lettre interrompt la précédente. Il n’y a ni cible ni correction.
+Le fond reste uni jusqu’à la première frappe.
+
+Dans config.json, `lettres_a_trouver` (10) fixe le nombre de réussites avant le jeu libre.
+`minutes_libres` (2) règle sa durée. Par exemple, 0.5 donne 30 secondes.
+Le cycle reprend automatiquement. Les annonces sont réglables dans Regler.bat.
+
 ## Choisir la voix
 
 Double-clique sur **Choisir-voix.bat**, sélectionne **Voix originale** ou **Marin**

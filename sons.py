@@ -18,7 +18,7 @@ def charger(path=None):
     data = json.loads(path.read_text(encoding="utf-8-sig"))
     infos = {}
     try:
-        for groupe in ("lettres", "positifs", "negatifs"):
+        for groupe in ("lettres", "positifs", "negatifs", "annonces"):
             if not isinstance(data[groupe], dict) or not data[groupe]:
                 raise ValueError(f"Groupe vide : {groupe}")
             for clip in data[groupe].values():

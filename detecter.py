@@ -5,7 +5,7 @@ import string
 import numpy as np
 import soundfile as sf
 
-from sons import ROOT, index, sauver
+from sons import ROOT, index, sauver, charger
 
 INDEX = index("originale")
 
@@ -51,5 +51,7 @@ if __name__ == "__main__":
     parser.add_argument("--remplacer", action="store_true", help="Écraser les réglages manuels")
     args = parser.parse_args()
     chemin = INDEX if args.remplacer or not INDEX.exists() else INDEX.parent / "proposition.json"
-    sauver(analyser(), chemin)
+    banque = analyser()
+    banque["annonces"] = charger(INDEX if INDEX.exists() else index("marin"))["annonces"]
+    sauver(banque, chemin)
     print(chemin)

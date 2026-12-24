@@ -189,5 +189,17 @@
       "debut": 429600,
       "fin": 487200
     }
+  },
+  "annonces": {
+    "cherche": {
+      "origine": "annonces/cherche.wav",
+      "debut": 0,
+      "fin": 45360
+    },
+    "libre": {
+      "origine": "annonces/libre-2f768fec53c0.wav",
+      "debut": 0,
+      "fin": 100320
+    }
   }
 }

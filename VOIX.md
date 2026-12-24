@@ -44,3 +44,11 @@ Espace rejoue la prise et Échap arrête la lecture. Marque tes favoris avec ★
 Les WAV et les consignes restent dans auditions, hors du jeu et de Git.
 Pour recommencer avec les mêmes paramètres, coche « Refaire aussi les prises existantes ».
 Chaque nouvelle prise conserve les versions précédentes.
+
+## Modifier une annonce de mode
+
+Modifie le texte dans `annonces/annonces.json`, puis lance
+`.\Marin.bat --annonce libre` ou `.\Marin.bat --annonce cherche`.
+Ajoute `--simulation` pour vérifier le texte sans appel payant.
+Une nouvelle prise met à jour uniquement cette annonce dans les deux banques.
+Les anciens WAV restent disponibles. Relance le jeu et Regler.bat après la modification.
