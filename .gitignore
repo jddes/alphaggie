@@ -184,7 +184,13 @@ cython_debug/
 *.pkf
 
 # Original audio takes (the game uses the processed WAVs)
-/alphabet.wav
-/alphaggie chatgpt brut.wav
-/encouragements.wav
-/negatif.wav
+/originale/alphabet.wav
+/originale/alphaggie chatgpt brut.wav
+/originale/encouragements.wav
+/originale/negatif.wav
+
+# Local voice auditions
+/auditions/
+/.venv-voix/
+/voix-active.txt
+/marin/archives/

@@ -1,4 +1,7 @@
 import unittest
+import banques
+import tempfile
+from pathlib import Path
 import wave
 import io
 import sons
@@ -12,7 +15,14 @@ import jeu
 
 class Tests(unittest.TestCase):
     def test_sons(self):
-        data = sons.charger()
+        with tempfile.TemporaryDirectory() as tmp, patch.object(banques, "CHOIX", Path(tmp)/"choix.txt"):
+            self.assertEqual(banques.index().parent.name, "originale")
+            for nom in ("marin", "originale"):
+                banques.activer(nom)
+                self.assertEqual(banques.index().parent.name, nom)
+                self.verifier_sons(sons.charger())
+
+    def verifier_sons(self, data):
         self.assertEqual(list(data["lettres"]), list(jeu.ascii_uppercase))
         for groupe in data.values():
             for clip in groupe.values():
@@ -27,6 +37,7 @@ class Tests(unittest.TestCase):
         f.withdraw()
         j = editeur.Editeur(f)
         self.addCleanup(j.fermer)
+        cible = j.index
         for i in range(len(j.clips)):
             j.ouvrir(i)
             a = j.clip["debut"]
@@ -34,7 +45,7 @@ class Tests(unittest.TestCase):
             self.assertEqual(j.clip["debut"], a+1)
             j.annuler()
             self.assertEqual(j.clip["debut"], a)
-        self.assertTrue(sauver.called)
+        sauver.assert_called_with(j.data, cible)
 
     def test_detection(self):
         data = detecter.analyser()

@@ -1,191 +1,191 @@
 {
   "lettres": {
     "A": {
-      "origine": "alphabet_processed.wav",
+      "origine": "originale/alphabet_processed.wav",
       "debut": 23040,
       "fin": 130080
     },
     "B": {
-      "origine": "alphabet_processed.wav",
+      "origine": "originale/alphabet_processed.wav",
       "debut": 216480,
       "fin": 309120
     },
     "C": {
-      "origine": "alphabet_processed.wav",
+      "origine": "originale/alphabet_processed.wav",
       "debut": 385440,
       "fin": 479040
     },
     "D": {
-      "origine": "alphabet_processed.wav",
+      "origine": "originale/alphabet_processed.wav",
       "debut": 560640,
       "fin": 636000
     },
     "E": {
-      "origine": "alphabet_processed.wav",
+      "origine": "originale/alphabet_processed.wav",
       "debut": 691680,
       "fin": 782400
     },
     "F": {
-      "origine": "alphabet_processed.wav",
+      "origine": "originale/alphabet_processed.wav",
       "debut": 845760,
       "fin": 954240
     },
     "G": {
-      "origine": "alphabet_processed.wav",
+      "origine": "originale/alphabet_processed.wav",
       "debut": 981600,
       "fin": 1095840
     },
     "H": {
-      "origine": "alphabet_processed.wav",
+      "origine": "originale/alphabet_processed.wav",
       "debut": 1154400,
       "fin": 1256160
     },
     "I": {
-      "origine": "alphabet_processed.wav",
+      "origine": "originale/alphabet_processed.wav",
       "debut": 1305120,
       "fin": 1388160
     },
     "J": {
-      "origine": "alphabet_processed.wav",
+      "origine": "originale/alphabet_processed.wav",
       "debut": 1439520,
       "fin": 1536000
     },
     "K": {
-      "origine": "alphabet_processed.wav",
+      "origine": "originale/alphabet_processed.wav",
       "debut": 1582560,
       "fin": 1665600
     },
     "L": {
-      "origine": "alphabet_processed.wav",
+      "origine": "originale/alphabet_processed.wav",
       "debut": 1720320,
       "fin": 1799520
     },
     "M": {
-      "origine": "alphabet_processed.wav",
+      "origine": "originale/alphabet_processed.wav",
       "debut": 1847520,
       "fin": 1932480
     },
     "N": {
-      "origine": "alphabet_processed.wav",
+      "origine": "originale/alphabet_processed.wav",
       "debut": 1979520,
       "fin": 2095200
     },
     "O": {
-      "origine": "alphabet_processed.wav",
+      "origine": "originale/alphabet_processed.wav",
       "debut": 2141280,
       "fin": 2244480
     },
     "P": {
-      "origine": "alphabet_processed.wav",
+      "origine": "originale/alphabet_processed.wav",
       "debut": 2293440,
       "fin": 2374560
     },
     "Q": {
-      "origine": "alphabet_processed.wav",
+      "origine": "originale/alphabet_processed.wav",
       "debut": 2440320,
       "fin": 2540160
     },
     "R": {
-      "origine": "alphabet_processed.wav",
+      "origine": "originale/alphabet_processed.wav",
       "debut": 2592000,
       "fin": 2675040
     },
     "S": {
-      "origine": "alphabet_processed.wav",
+      "origine": "originale/alphabet_processed.wav",
       "debut": 2726880,
       "fin": 2818560
     },
     "T": {
-      "origine": "alphabet_processed.wav",
+      "origine": "originale/alphabet_processed.wav",
       "debut": 2866560,
       "fin": 2948160
     },
     "U": {
-      "origine": "alphabet_processed.wav",
+      "origine": "originale/alphabet_processed.wav",
       "debut": 2997600,
       "fin": 3087360
     },
     "V": {
-      "origine": "alphabet_processed.wav",
+      "origine": "originale/alphabet_processed.wav",
       "debut": 3120960,
       "fin": 3217920
     },
     "W": {
-      "origine": "alphabet_processed.wav",
+      "origine": "originale/alphabet_processed.wav",
       "debut": 3264000,
       "fin": 3374400
     },
     "X": {
-      "origine": "alphabet_processed.wav",
+      "origine": "originale/alphabet_processed.wav",
       "debut": 3420960,
       "fin": 3532320
     },
     "Y": {
-      "origine": "alphabet_processed.wav",
+      "origine": "originale/alphabet_processed.wav",
       "debut": 3582240,
       "fin": 3669600
     },
     "Z": {
-      "origine": "alphabet_processed.wav",
+      "origine": "originale/alphabet_processed.wav",
       "debut": 3703200,
       "fin": 3798240
     }
   },
   "positifs": {
     "1": {
-      "origine": "encouragements_processed.wav",
+      "origine": "originale/encouragements_processed.wav",
       "debut": 5280,
       "fin": 102720
     },
     "2": {
-      "origine": "encouragements_processed.wav",
+      "origine": "originale/encouragements_processed.wav",
       "debut": 126240,
       "fin": 214080
     },
     "3": {
-      "origine": "encouragements_processed.wav",
+      "origine": "originale/encouragements_processed.wav",
       "debut": 224160,
       "fin": 335040
     },
     "4": {
-      "origine": "encouragements_processed.wav",
+      "origine": "originale/encouragements_processed.wav",
       "debut": 349920,
       "fin": 443040
     },
     "5": {
-      "origine": "encouragements_processed.wav",
+      "origine": "originale/encouragements_processed.wav",
       "debut": 467040,
       "fin": 600000
     }
   },
   "negatifs": {
     "1": {
-      "origine": "negatif_processed.wav",
+      "origine": "originale/negatif_processed.wav",
       "debut": 13920,
       "fin": 96960
     },
     "2": {
-      "origine": "negatif_processed.wav",
+      "origine": "originale/negatif_processed.wav",
       "debut": 110880,
       "fin": 192960
     },
     "3": {
-      "origine": "negatif_processed.wav",
+      "origine": "originale/negatif_processed.wav",
       "debut": 199200,
       "fin": 243360
     },
     "4": {
-      "origine": "negatif_processed.wav",
+      "origine": "originale/negatif_processed.wav",
       "debut": 257760,
       "fin": 302880
     },
     "5": {
-      "origine": "negatif_processed.wav",
+      "origine": "originale/negatif_processed.wav",
       "debut": 328320,
       "fin": 395040
     },
     "6": {
-      "origine": "negatif_processed.wav",
+      "origine": "originale/negatif_processed.wav",
       "debut": 429600,
       "fin": 487200
     }

@@ -17,6 +17,17 @@ Certains raccourcis système comme Ctrl + Alt + Suppr restent prioritaires.
 Une bonne réponse interrompt immédiatement la consigne ou un retour négatif. Les autres
 frappes pendant les consignes et les encouragements sont ignorées.
 
+## Choisir la voix
+
+Double-clique sur **Choisir-voix.bat**, sélectionne **Voix originale** ou **Marin**
+et clique sur **Enregistrer**. Relance **Jouer.bat** ou **Regler.bat**.
+Le choix est local (voix-active.txt), sans appel à l’API. Par défaut, le jeu
+utilise la voix originale. Chaque dossier conserve son propre plages.json.
+L’éditeur reste attaché à la voix choisie à son ouverture.
+
+Les prises manuelles et leurs versions traitées sont dans originale.
+Les prises de Marin sont dans marin. Voir [VOIX.md](VOIX.md) pour la génération.
+
 ## Ajuster les sons
 
 Double-clique sur **Regler.bat**. Chaque sélection lance la lecture.
@@ -32,11 +43,11 @@ Ferme puis relance le jeu pour charger les modifications.
 
 ## Détection et format
 
-`python detecter.py` analyse alphabet_processed.wav (A à Z dans l’ordre),
+`python detecter.py` analyse uniquement les fichiers du dossier originale, alphabet_processed.wav (A à Z dans l’ordre),
 encouragements_processed.wav et negatif_processed.wav. Le détecteur mesure l’énergie par blocs de
 10 ms, filtre les impulsions, regroupe les syllabes et garde une marge de silence.
 Il crée plages.json si ce fichier est absent, sinon proposition.json.
-`python detecter.py --remplacer` écrase les réglages manuels.
+`python detecter.py --remplacer` écrase uniquement les réglages de la voix originale.
 
 Dans plages.json, chaque entrée de lettres, positifs ou negatifs indique une
 origine relative au projet, un debut inclus et une fin exclue. Une unité

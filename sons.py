@@ -1,15 +1,11 @@
 """Plages en trames audio, début inclus et fin exclue."""
 import io
 import json
-from pathlib import Path
+from banques import ROOT, index
 import winsound
 
 import numpy as np
 import soundfile as sf
-
-ROOT = Path(__file__).resolve().parent
-INDEX = ROOT / "plages.json"
-
 
 def verifier(clip, info):
     a, b = clip["debut"], clip["fin"]
@@ -17,7 +13,8 @@ def verifier(clip, info):
         raise ValueError(f"Plage incorrecte dans {clip['origine']} : {a} à {b}")
 
 
-def charger(path=INDEX):
+def charger(path=None):
+    path = path or index()
     data = json.loads(path.read_text(encoding="utf-8-sig"))
     infos = {}
     try:
@@ -34,7 +31,7 @@ def charger(path=INDEX):
     return data
 
 
-def sauver(data, path=INDEX):
+def sauver(data, path):
     tmp = path.with_suffix(".json.tmp")
     tmp.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf8")
     tmp.replace(path)

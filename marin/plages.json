@@ -1,0 +1,193 @@
+{
+  "lettres": {
+    "A": {
+      "origine": "marin/lettres-A-34e52b6727d4.wav",
+      "debut": 0,
+      "fin": 40800
+    },
+    "B": {
+      "origine": "marin/lettres-B-340fb3a68207.wav",
+      "debut": 0,
+      "fin": 36480
+    },
+    "C": {
+      "origine": "marin/lettres-C-a69d1c690504.wav",
+      "debut": 0,
+      "fin": 36720
+    },
+    "D": {
+      "origine": "marin/lettres-D-0b53b866641c.wav",
+      "debut": 0,
+      "fin": 37680
+    },
+    "E": {
+      "origine": "marin/lettres-E-071634c83fa0.wav",
+      "debut": 0,
+      "fin": 39600
+    },
+    "F": {
+      "origine": "marin/lettres-F-5ef15212fdb0.wav",
+      "debut": 0,
+      "fin": 38640
+    },
+    "G": {
+      "origine": "marin/lettres-G-7fc144ad99e6.wav",
+      "debut": 0,
+      "fin": 47040
+    },
+    "H": {
+      "origine": "marin/lettres-H-ee189dbe863d.wav",
+      "debut": 0,
+      "fin": 38160
+    },
+    "I": {
+      "origine": "marin/lettres-I-a72f78fe5429.wav",
+      "debut": 0,
+      "fin": 36720
+    },
+    "J": {
+      "origine": "marin/lettres-J-cf77503e354d.wav",
+      "debut": 0,
+      "fin": 44640
+    },
+    "K": {
+      "origine": "marin/lettres-K-25dbb2be3b15.wav",
+      "debut": 0,
+      "fin": 44400
+    },
+    "L": {
+      "origine": "marin/lettres-L-e8687cba666b.wav",
+      "debut": 0,
+      "fin": 42480
+    },
+    "M": {
+      "origine": "marin/lettres-M-37a91a0706e1.wav",
+      "debut": 0,
+      "fin": 44640
+    },
+    "N": {
+      "origine": "marin/lettres-N-b07bb0b6b23e.wav",
+      "debut": 0,
+      "fin": 40080
+    },
+    "O": {
+      "origine": "marin/lettres-O-dc9645bce786.wav",
+      "debut": 0,
+      "fin": 37680
+    },
+    "P": {
+      "origine": "marin/lettres-P-63c80ae872e4.wav",
+      "debut": 0,
+      "fin": 38400
+    },
+    "Q": {
+      "origine": "marin/lettres-Q-3b04ccd7d83a.wav",
+      "debut": 0,
+      "fin": 31440
+    },
+    "R": {
+      "origine": "marin/lettres-R-62017fc00397.wav",
+      "debut": 0,
+      "fin": 40320
+    },
+    "S": {
+      "origine": "marin/lettres-S-795d090a94b3.wav",
+      "debut": 0,
+      "fin": 38640
+    },
+    "T": {
+      "origine": "marin/lettres-T-a6bd532ca18b.wav",
+      "debut": 0,
+      "fin": 36720
+    },
+    "U": {
+      "origine": "marin/lettres-U-be8f25042506.wav",
+      "debut": 0,
+      "fin": 36240
+    },
+    "V": {
+      "origine": "marin/lettres-V-1ab0f19c77c9.wav",
+      "debut": 0,
+      "fin": 44880
+    },
+    "W": {
+      "origine": "marin/lettres-W-6980119a023d.wav",
+      "debut": 0,
+      "fin": 51840
+    },
+    "X": {
+      "origine": "marin/lettres-X-4dc709f81c8b.wav",
+      "debut": 0,
+      "fin": 48000
+    },
+    "Y": {
+      "origine": "marin/lettres-Y-a369a75c42f9.wav",
+      "debut": 0,
+      "fin": 44640
+    },
+    "Z": {
+      "origine": "marin/lettres-Z-a93d5f6589dd.wav",
+      "debut": 0,
+      "fin": 42480
+    }
+  },
+  "positifs": {
+    "1": {
+      "origine": "marin/positifs-1-b55bd0e912d9.wav",
+      "debut": 0,
+      "fin": 35280
+    },
+    "2": {
+      "origine": "marin/positifs-2-d6c3d972dfa8.wav",
+      "debut": 0,
+      "fin": 40320
+    },
+    "3": {
+      "origine": "marin/positifs-3-2f838ee87c3c.wav",
+      "debut": 0,
+      "fin": 43920
+    },
+    "4": {
+      "origine": "marin/positifs-4-b179405cdecd.wav",
+      "debut": 0,
+      "fin": 45600
+    },
+    "5": {
+      "origine": "marin/positifs-5-28cebe06aabb.wav",
+      "debut": 0,
+      "fin": 64320
+    }
+  },
+  "negatifs": {
+    "1": {
+      "origine": "marin/negatifs-1-18285ac43d5d.wav",
+      "debut": 0,
+      "fin": 40320
+    },
+    "2": {
+      "origine": "marin/negatifs-2-0a64477ba1a0.wav",
+      "debut": 0,
+      "fin": 36480
+    },
+    "3": {
+      "origine": "marin/negatifs-3-36550db14033.wav",
+      "debut": 0,
+      "fin": 24240
+    },
+    "4": {
+      "origine": "marin/negatifs-4-1ae06bd2226f.wav",
+      "debut": 0,
+      "fin": 23760
+    },
+    "5": {
+      "origine": "marin/negatifs-5-b0322245b478.wav",
+      "debut": 0,
+      "fin": 29040
+    },
+    "6": {
+      "origine": "marin/negatifs-6-1d2cee520cf3.wav",
+      "debut": 0,
+      "fin": 27600
+    }
+  }
+}

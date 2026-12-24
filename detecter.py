@@ -5,7 +5,9 @@ import string
 import numpy as np
 import soundfile as sf
 
-from sons import ROOT, INDEX, sauver
+from sons import ROOT, index, sauver
+
+INDEX = index("originale")
 
 
 def detecter(nom, pause, seuil=None):
@@ -35,7 +37,7 @@ def analyser():
         ("positifs", "encouragements_processed.wav", 36, None),
         ("negatifs", "negatif_processed.wav", 36, None),
     ]:
-        clips = detecter(nom, pause, seuil)
+        clips = detecter("originale/" + nom, pause, seuil)
         print(groupe, len(clips))
         if not clips or (groupe == "lettres" and len(clips) != 26):
             raise ValueError(f"Vérifie les pauses dans {nom} avant de continuer.")
@@ -48,6 +50,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--remplacer", action="store_true", help="Écraser les réglages manuels")
     args = parser.parse_args()
-    chemin = INDEX if args.remplacer or not INDEX.exists() else ROOT / "proposition.json"
+    chemin = INDEX if args.remplacer or not INDEX.exists() else INDEX.parent / "proposition.json"
     sauver(analyser(), chemin)
     print(chemin)

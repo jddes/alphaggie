@@ -12,10 +12,11 @@ import sons
 class Editeur:
     def __init__(self, f):
         self.f = f
-        f.title("Les lettres • Atelier sonore")
+        self.index = sons.index()
+        f.title(f"Atelier sonore • {self.index.parent.name.capitalize()}")
         f.geometry("1000x500")
         f.minsize(760, 400)
-        self.data = sons.charger()
+        self.data = sons.charger(self.index)
         self.clips = {}
         for groupe, titre in (("lettres", "Lettre"), ("positifs", "Encouragement"),
                               ("negatifs", "Nouvel essai")):
@@ -141,7 +142,7 @@ class Editeur:
 
     def enregistrer(self):
         try:
-            sons.sauver(self.data)
+            sons.sauver(self.data, self.index)
             self.etat.config(text="Enregistré dans plages.json")
         except OSError as err:
             messagebox.showerror("Échec de la sauvegarde", str(err))

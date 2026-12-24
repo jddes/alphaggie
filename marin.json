@@ -1,0 +1,46 @@
+{
+  "style": "Parle en français avec une voix féminine souriante, vibrante et joyeuse, comme si tu jouais avec un tout-petit. Articule le nom français de la lettre, puis dis la suite avec enthousiasme. Ne salue pas, ne commente pas et ne répète rien. Après la phrase, reste silencieuse.",
+  "lettres": {
+    "A": "A, comme avion !",
+    "B": "B, comme bébé !",
+    "C": "C, comme citron !",
+    "D": "D, comme dodo !",
+    "E": "E, comme éléphant !",
+    "F": "F, comme fourmi !",
+    "G": "G, comme girafe !",
+    "H": "H, comme hibou !",
+    "I": "I, comme igloo !",
+    "J": "J, comme Jean-Daniel !",
+    "K": "K, comme koala !",
+    "L": "L, comme lapin !",
+    "M": "M, comme maman !",
+    "N": "N, comme nuage !",
+    "O": "O, comme Olivia !",
+    "P": "P, comme papa !",
+    "Q": "Q, comme question !",
+    "R": "R, comme réveillon !",
+    "S": "S, comme soleil !",
+    "T": "T, comme tortue !",
+    "U": "U, comme utile !",
+    "V": "V, comme voiture !",
+    "W": "W, comme wagon !",
+    "X": "X, comme xylophone !",
+    "Y": "Y, comme yo-yo ma !",
+    "Z": "Z, comme zèbre !"
+  },
+  "positifs": {
+    "1": "Bravo ! Tu as trouvé !",
+    "2": "Oui ! C’est la bonne lettre !",
+    "3": "Super ! Tu as réussi !",
+    "4": "Youpi ! C’est ça !",
+    "5": "Bien joué ! Tu as reconnu la lettre !"
+  },
+  "negatifs": {
+    "1": "Presque ! Essaie encore !",
+    "2": "Oups ! On recommence !",
+    "3": "Pas tout à fait !",
+    "4": "Réessaie !",
+    "5": "Encore un petit essai !",
+    "6": "Tu peux y arriver !"
+  }
+}
