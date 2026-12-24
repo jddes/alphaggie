@@ -1,5 +1,5 @@
 {
-  "lettres": ["A", "B", "C", "D", "E", "M", "P", "Z"],
+  "lettres": ["A", "B", "C", "D", "E", "K", "M", "O", "P", "Z"],
   "lettres_a_trouver": 10,
   "minutes_libres": 2,
   "plein_ecran": false,
