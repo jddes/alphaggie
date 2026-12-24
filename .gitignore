@@ -181,3 +181,10 @@ cython_debug/
 .cursorindexingignore
 # Piper
 *.onnx*
+*.pkf
+
+# Original audio takes (the game uses the processed WAVs)
+/alphabet.wav
+/alphaggie chatgpt brut.wav
+/encouragements.wav
+/negatif.wav
